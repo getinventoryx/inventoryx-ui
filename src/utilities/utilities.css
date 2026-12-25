@@ -1,0 +1,68 @@
+.ui-collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-base) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}
+
+.ui-collapsible--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ui-collapsible__content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-collapsible {
+    transition: none;
+  }
+}
+
+.ui-scrollable {
+  position: relative;
+  min-width: 0;
+}
+
+.ui-scrollable__inner {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.ui-scrollable__inner:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.ui-scrollable--shadow.ui-scrollable--overflowing .ui-scrollable__inner {
+  box-shadow: inset 0 calc(var(--space-3) * -1) var(--space-4)
+    calc(var(--space-4) * -1) var(--color-text-subtle);
+}
+
+.ui-scrollable--shadow.ui-scrollable--scrolled .ui-scrollable__inner {
+  box-shadow: inset 0 var(--space-3) var(--space-4) calc(var(--space-4) * -1)
+    var(--color-text-subtle);
+}
+
+.ui-scrollable--shadow.ui-scrollable--overflowing.ui-scrollable--scrolled
+  .ui-scrollable__inner {
+  box-shadow:
+    inset 0 var(--space-3) var(--space-4) calc(var(--space-4) * -1)
+      var(--color-text-subtle),
+    inset 0 calc(var(--space-3) * -1) var(--space-4) calc(var(--space-4) * -1)
+      var(--color-text-subtle);
+}
+
+.ui-scrollable--overflowing::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--space-8);
+  background: linear-gradient(to bottom, transparent, var(--color-surface));
+  pointer-events: none;
+}

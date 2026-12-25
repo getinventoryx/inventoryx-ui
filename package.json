@@ -1,0 +1,80 @@
+{
+  "name": "inventoryx-ui",
+  "version": "1.0.2",
+  "description": "Standalone React 19 component library and design system extracted from InventoryX — 120 accessible components, 156 icons and 148 design tokens in one package.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "react",
+    "ui",
+    "component-library",
+    "design-system",
+    "inventory",
+    "ecommerce",
+    "accessibility",
+    "typescript",
+    "css-variables"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getinventoryx/inventoryx-ui.git"
+  },
+  "homepage": "https://getinventoryx.com/",
+  "bugs": {
+    "url": "https://github.com/getinventoryx/inventoryx-ui/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/styles.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./icons": {
+      "types": "./dist/foundations/Icons.d.ts",
+      "import": "./dist/foundations/Icons.js",
+      "default": "./dist/foundations/Icons.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "prebuild": "node scripts/clean-dist.mjs",
+    "build": "tsc -p tsconfig.build.json && node scripts/finalize-dist.mjs",
+    "prepack": "pnpm build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p showcase/tsconfig.json",
+    "showcase": "vite --config showcase/vite.config.ts",
+    "build:showcase": "vite build --config showcase/vite.config.ts",
+    "preview:showcase": "vite preview --config showcase/vite.config.ts",
+    "verify": "pnpm typecheck && pnpm build && pnpm build:showcase",
+    "prepublishOnly": "pnpm verify"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "packageManager": "pnpm@10.34.9"
+}

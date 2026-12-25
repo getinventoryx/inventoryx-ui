@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "inventoryx-ui": [
+        "../src/index.ts"
+      ],
+      "inventoryx-ui/icons": [
+        "../src/foundations/Icons.tsx"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "vite.config.ts"
+  ]
+}
